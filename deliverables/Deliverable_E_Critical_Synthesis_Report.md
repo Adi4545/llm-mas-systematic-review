@@ -1,7 +1,7 @@
 # Deliverable E — Critical Synthesis Report (`Protocol v1.4`, Cleaned Corpus `N = 59`, `k = 87` Comparisons)
 
 **Updated:** 2026-11-20 (`Protocol v1.4`: Wilson & Cluster-Bootstrap CIs, Tier 2A/2B Split, Agent Forest `C3` Boundary Enforcement, 3-Model CAIS '26 Binomial Variance Audit, GRADE Calibration)  
-**Data Backing:** [verified_stats.json](file:///Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review/data/verified_stats.json) | [tuple_cleanup_log.md](file:///Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review/reviews/tuple_cleanup_log.md)
+**Data Backing:** [verified_stats.json](../data/verified_stats.json) | [tuple_cleanup_log.md](../reviews/tuple_cleanup_log.md)
 
 ---
 
@@ -13,10 +13,10 @@
    - **`Tier 2B` (Strong SAS, Unamortized Training/Search `C6`, `n=9, k=33`):** `28/33` (`84.8%`) tuple wins (boot CI `[64.0, 100.0]`; Wilson CI `[69.1, 93.3]`), `81.5%` study-weighted.
    - **`Tier 2 (All)` (`n=21, k=62`):** `42/62` (`67.7%`) tuple wins (Wilson CI `[55.4, 78.0]`); `52.4%` study-weighted (`10/21` [`47.6%`] majority).
    - **`Tier 1` (Strictly Equal-Compute Strong SAS, `n=7, k=15`):** `3/15` (`20.0%`) tuple wins (boot CI `[0.0, 33.3]`; Wilson CI `[7.0, 45.2]`) vs. `7/15` (`46.7%`) outright losses; `12.9%` study-weighted (`0/7` strict majority; `1/7` [`14.3%`] `>=50%`).
-   - **Attenuation & Sensitivity Slices:** `Tier 2+3 -> Tier 1` win rate drops by **`-49.4 pp`** (tuple-level, `95%` boot CI `[-75.3, -25.8]`), **`-45.4 pp`** (study-weighted, exact two-sided permutation **$p = 0.0154$**), and **`-55.6 pp`** (majority Fisher **$p = 0.0106$**; `>=50%` Fisher **$p = 0.0282$**). Archival-Only (`n=4` vs `21`): `22.2%` vs. `69.0%` (`-46.8 pp`; study-weighted `10.0%` vs `62.3%`, permutation **$p = 0.0353$**, Fisher `p = 0.0957`). Wave 1 `Tier 2+3 = 71.0%` (Fisher `p = 0.0075`) vs. Wave 2 `Tier 2+3 = 68.3%`; Interactive-Only `Tier 1 = 23.1%` vs. `70.1%` (Fisher `p = 0.0209`); Zero-Search Static `Tier 2A+3 = 51.4%`; Optimistic Nguyen Table 17 `Tier 1 = 26.7%`.
+   - **Attenuation & Sensitivity Slices:** `Tier 2+3 -> Tier 1` win rate drops by **`-49.4 pp`** (tuple-level, `95%` boot CI `[-75.3, -25.8]`), **`-45.4 pp`** (study-weighted, two-sided Monte Carlo permutation **$p = 0.0154$**), and **`-55.6 pp`** (majority Fisher **$p = 0.0106$**; `>=50%` Fisher **$p = 0.0282$**). Archival-Only (`n=4` vs `21`): `22.2%` vs. `69.0%` (`-46.8 pp`; study-weighted `10.0%` vs `62.3%`, permutation **$p = 0.0353$**, Fisher `p = 0.0957`). Wave 1 `Tier 2+3 = 71.0%` (Fisher `p = 0.0075`) vs. Wave 2 `Tier 2+3 = 68.3%`; Interactive-Only `Tier 1 = 23.1%` vs. `70.1%` (Fisher `p = 0.0209`); Zero-Search Static `Tier 2A+3 = 51.4%`; Optimistic Nguyen Table 17 `Tier 1 = 26.7%`.
 2. **`RQ2` Topology & Amortization Asymmetry:** Interactive `MAD` accounts for `4/7` `Tier 1` studies (`6` comparisons) vs. `3/7` non-debate multi-topology/voting studies (`9` comparisons). Zero learned sparse DAG studies (`0/10`) satisfy `Tier 1` parity due to unamortized upfront search/training compute (`C6`: **`12/12` = 100%** comparative optimizers unamortized vs. `22/34` static zero-search papers).
 3. **`RQ3` Mechanistic Failures (`12/14` Dense Debate Conformity):** Error amplification (`34/59`), verification/termination failure (`21/59`), conformity collapse (`17/59`, `12/14` [`85.7%`] Dense Debate papers), `DPI` handoff tax (`11/59`), and topological security exposure (`8/59`, up to `3.8x` higher ASR in MAS vs. SAS).
-4. **`RQ4` Validity & Sensitivity:** **`0/34` (`0%`)** comparative studies (`0` `NV`) and only `3/59` (`5.1%`) studies overall report multi-trial `pass^k`; `79.7%` (`47/59`) omit direct wall-clock seconds and `88.1%` (`52/59`) omit numeric USD spend/ratios. `RQ3` rests on `13/16` archival studies; `RQ4` rests on `6/10` archival studies (including *Agent Forest* `[51]` as `C3` boundary audit).
+4. **`RQ4` Validity & Sensitivity:** **`0/34` (`0%`)** comparative studies (`0` `NV`) and only `3/59` (`5.1%`) studies overall report multi-trial `pass^k`; `79.7%` (`47/59`) report neither direct wall-clock latency nor a latency proxy and `88.1%` (`52/59`) omit numeric USD spend/ratios. `RQ3` rests on `13/16` archival studies; `RQ4` rests on `6/10` archival studies (including *Agent Forest* `[51]` as `C3` boundary audit).
 
 ---
 
@@ -152,7 +152,7 @@ Panel B — Confounder Prevalence & Missing Reporting (N = 59; Comparative Studi
 | Omitted Upfront Search/Training Costs (C6) | 12/59 (20.3%) | 12/34 (35.3%) | All 12/12 comparative systems using upfront graph search, prompt search, or RL/DPO training (0% amortized; vs. 22/34 static zero-search comparative papers) omit training GPU/token costs from headline efficiency tables. |
 | Clean of Flagged Confounders (None Observed) | 10/59 (16.9%) | 2/34 (5.9%) | Controlled multi-topology/debate parity studies and clean diagnostic/benchmark audits. |
 | Missing Multi-Trial Consistency (pass^k) | 56/59 (94.9%) | 34/34 (100.0%) | Only 3/59 studies overall ([99], [69], [57]) measure whether systems pass consistently across k runs. |
-| Missing Direct Wall-Clock Latency | 47/59 (79.7%) | — | Only 9 studies ([10], [26], [57], [61], [74], [95], [96], [107], [119]) report direct seconds/minutes (+3 proxy step/TFLOP studies). |
+| Neither Direct Latency nor a Proxy Reported | 47/59 (79.7%) | — | Only 9 studies ([10], [26], [57], [61], [74], [95], [96], [107], [119]) report direct seconds/minutes (+3 proxy step/TFLOP studies). |
 | Missing Dollar (USD) Cost Totals/Ratios | 52/59 (88.1%) | — | Only 7/59 (11.9%) report exact USD spend ([41], [95], [106]) or numeric USD ratios ([30], [57], [82], [112]). |
 
 ### Table E9 — Populated 2D `Topology × Task Structure` Evidence-Gap Heatmap (`40` Topological + `19` Diagnostic = `59`)

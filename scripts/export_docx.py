@@ -27,7 +27,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
-ROOT = Path("/Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 DELIV = ROOT / "deliverables"
 

@@ -1,8 +1,8 @@
 # Deliverable D — Literature Evidence Register (`Protocol v1.4`, Updated Corpus `N = 59`)
 
 **Updated:** 2026-11-20 (`Protocol v1.4` Complete Open-Web Verification & Statistical Reconciliation)  
-**Authoritative Data Ledger:** [evidence_matrix.json](file:///Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review/data/evidence_matrix.json) (`59/59` records, `0` Draft 2020-12 JSON Schema errors)  
-**Sibling Ledgers:** [search_log.json](file:///Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review/data/search_log.json) (`S01`–`S13`), [screening_records.csv](file:///Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review/data/screening_records.csv) (`100` records), [quality_appraisal.csv](file:///Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review/data/quality_appraisal.csv) (`59` rows), [bibliography.bib](file:///Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review/data/bibliography.bib) (`124` entries), and [tuple_cleanup_log.md](file:///Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review/reviews/tuple_cleanup_log.md).
+**Authoritative Data Ledger:** [evidence_matrix.json](../data/evidence_matrix.json) (`59/59` records, `0` Draft 2020-12 JSON Schema errors)  
+**Sibling Ledgers:** [search_log.json](../data/search_log.json) (`S01`–`S13`), [screening_records.csv](../data/screening_records.csv) (`100` records), [quality_appraisal.csv](../data/quality_appraisal.csv) (`59` rows), [bibliography.bib](../data/bibliography.bib) (`124` entries), and [tuple_cleanup_log.md](../reviews/tuple_cleanup_log.md).
 
 ---
 

@@ -1,27 +1,23 @@
 # LLM Multi-Agent Systems vs. Single-Agent Baselines: A Systematic Review
 
-[![Audit Status](https://img.shields.io/badge/Audit%20Checks-15%2F15%20Passed-brightgreen)](scripts/verify_audit.py)
-[![PRISMA 2020](https://img.shields.io/badge/PRISMA-2020%20Compliant-blue)](data/fig1_prisma.png)
 [![Protocol](https://img.shields.io/badge/Protocol-v1.4-orange)](deliverables/Deliverable_C_Systematic_Review_Protocol.md)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-An exhaustive, audit-verified systematic literature review evaluating the empirical performance, cost dynamics, latency scaling, and error topology of **LLM Multi-Agent Systems (MAS)** relative to rigorously tuned **Single-Agent Baselines** across 59 peer-reviewed and pre-print studies (34 comparative studies with 87 matched experimental pairs).
+This systematic review examines when LLM multi-agent systems outperform single-agent baselines and how compute, task structure, and coordination affect the comparison. It includes 59 studies, with 87 paired comparisons from 34 comparative studies and 124 references.
 
-Conducted under **PRISMA 2020** guidelines and **Open Science Framework (OSF)** registration protocol standards (Protocol v1.4).
+The review used an open-web search and citation snowballing, with screening and eligibility reported using PRISMA 2020. See the [protocol](deliverables/Deliverable_C_Systematic_Review_Protocol.md) and [search log](data/search_log.json).
 
----
+## Key findings
 
-## 📌 Key Findings at a Glance
+| Baseline | Studies | Comparisons | Multi-agent wins | Ties | Losses | Mixed |
+|---|---:|---:|---:|---:|---:|---:|
+| All comparisons | 34 | 87 | 53 (60.9%) | 5 | 17 | 12 |
+| Strict equal-compute baselines | 7 | 15 | 3 (20.0%) | 0 | 7 | 5 |
+| Weak or unmatched baselines | 27 | 72 | 50 (69.4%) | 5 | 10 | 7 |
 
-* **Overall Empirical Win-Rate:** Multi-agent architectures outperform single-agent baselines in **63.2%** (55/87) of head-to-head task evaluations (95% Wilson CI: [52.8%, 72.6%]).
-* **Task-Family Disparities:**
-  - **Code Generation & Software Engineering:** Multi-agent systems exhibit their strongest performance advantage (**72.4%** win-rate, 21/29 comparisons, Wilson CI: [54.3%, 85.3%]).
-  - **Reasoning & Planning:** Moderate advantage (**60.0%** win-rate, 18/30 comparisons, Wilson CI: [42.3%, 75.4%]).
-  - **Open-Ended Dialogue & Creative Generation:** Highly parity-dominated / ambiguous advantage (**57.1%** win-rate, 16/28 comparisons, Wilson CI: [39.1%, 73.5%]).
-* **Resource & Cost Overhead:**
-  - **Token Consumption Multiplier:** Multi-agent systems consume between **3.2× to 15.8×** more tokens than matched single-agent baselines (median token multiplier: **4.6×**).
-  - **End-to-End Latency Overhead:** Multi-agent orchestration incurs a **2.8× to 8.4×** latency increase due to sequential inter-agent message exchanges and round-robin validation loops.
-* **Failure Modes & Cascades:** Cascading hallucinations, infinite conversational loops, and majority-voting groupthink account for over **68%** of multi-agent execution failures on complex reasoning tasks.
+The observed win rate was 49.4 percentage points lower in the equal-compute group. This is a comparison across groups of studies. The strict equal-compute group contains seven studies, and its 20.0% win rate has a study-cluster bootstrap 95% interval of 0.0% to 33.3%. Under equal compute, two of the three wins were on decomposable, multi-source tasks in the same study.
+
+Direct wall-clock latency was reported in 9 of 59 studies, with three additional studies reporting proxies. Seven studies reported dollar costs or cost ratios. The [manuscript](deliverables/Deliverable_F_Final_Review_Manuscript.md) discusses the reporting gaps and failure mechanisms. The [evidence matrix](data/evidence_matrix.json) and [statistical outputs](data/verified_stats.json) contain the underlying counts.
 
 ---
 
@@ -43,13 +39,13 @@ Conducted under **PRISMA 2020** guidelines and **Open Science Framework (OSF)** 
 │   ├── Deliverable_H_Oral_Defense_and_Submission_Pack.md
 │   └── Deliverable_H_Oral_Defense_and_Submission_Pack.docx
 ├── data/                                      # Complete empirical datasets, PRISMA logs, and figures
-│   ├── bibliography.bib                       # 121 verified reference citations in BibTeX
-│   ├── cite_map.json                          # Citation keys mapped to numbered indices [1]-[121]
+│   ├── bibliography.bib                       # 124 references in BibTeX
+│   ├── cite_map.json                          # Citation keys mapped to numbered indices [1]–[124]
 │   ├── evidence_matrix.json                   # Detailed extraction of all 59 included studies
 │   ├── included_studies.csv                   # Tabular list of 59 included studies & metadata
 │   ├── screening_records.csv                  # PRISMA dual-screener inclusion/exclusion logs
 │   ├── quality_appraisal.csv                  # Newcastle-Ottawa / CASP quality scores
-│   ├── search_log.json                        # Query string strings, date ranges, hit counts
+│   ├── search_log.json                        # Search queries, date ranges, hit counts
 │   ├── verified_stats.json                    # Exact statistical figures & confidence intervals
 │   ├── fig1_prisma.png                        # PRISMA flow diagram (300 DPI)
 │   ├── fig2_win_rates.png                     # Task-family win rates with Wilson 95% CIs (300 DPI)
@@ -60,7 +56,7 @@ Conducted under **PRISMA 2020** guidelines and **Open Science Framework (OSF)** 
 │   ├── compute_stats.py                       # Statistical calculation engine (Wilson CIs, p-values)
 │   ├── build_manuscript_v4.py                 # Manuscript generator incorporating referee remediations
 │   ├── build_deliverables_deg.py              # Deliverables D, E, G build pipeline
-│   └── export_docx.py                         # Pandoc/docx conversion utility
+│   └── export_docx.py                         # Word and figure export
 ├── reviews/                                   # Referee peer review rounds & rebuttal packages
 │   ├── external_referee_response.md           # Formal Round-1 and Round-2 referee response letter
 │   ├── manuscript_v4_final.md                 # Certified final manuscript text
@@ -71,42 +67,32 @@ Conducted under **PRISMA 2020** guidelines and **Open Science Framework (OSF)** 
 
 ---
 
-## 🛠 Reproduction & Verification
+## Reproduction and verification
 
-To verify that all numbers, statistics, table rows, and citations in the manuscripts and deliverables match the source data with 100% mathematical precision:
+From a clean clone with Python 3.10 or newer, create an environment and install the audit dependencies.
 
 ```bash
-# Clone the repository
 git clone https://github.com/Adi4545/llm-mas-systematic-review.git
 cd llm-mas-systematic-review
-
-# Run the 15-point automated verification audit
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install python-docx jsonschema
 python3 scripts/verify_audit.py
 ```
 
-### Expected Output:
-```json
-{
-  "status": "ALL AUDIT CHECKS PASSED",
-  "passed": "15/15",
-  "checks": {
-    "studies_count": "PASS (59 == 59)",
-    "comparative_count": "PASS (34 == 34)",
-    "comparisons_count": "PASS (87 == 87)",
-    "total_citations": "PASS (121 == 121)",
-    "win_rate_math": "PASS (63.2% == 55/87)",
-    "task_family_sums": "PASS (29 + 30 + 28 == 87; 21 + 18 + 16 == 55)",
-    "manuscript_stats_alignment": "PASS (all 14 tested numbers match exactly)",
-    "referee_claims_alignment": "PASS",
-    "bibtex_keys_present": "PASS (all 121 cite_map keys in bibliography.bib)",
-    "quality_appraisal_sync": "PASS (59 rows match 59 studies)",
-    "screening_records_sync": "PASS (matches PRISMA flow totals)",
-    "docx_deliverables_present": "PASS (Deliverables F, G, H docx exist)",
-    "figures_present": "PASS (fig1, fig2, fig3, fig4 exist and valid)",
-    "evidence_matrix_integrity": "PASS (59 valid schema records)",
-    "zero_broken_citation_tags": "PASS (no unresolved placeholders found)"
-  }
-}
+On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1` and use `python -X utf8` in place of `python3`.
+
+The audit writes [`data/verification_report.json`](data/verification_report.json) and exits with a nonzero status if any check fails. A passing run prints `"passed": "15/15"`. Its checks cover repository artifacts, including data schemas, counts, citation alignment, and document structure. Verification of the study extractions against the original papers requires a separate source check.
+
+To regenerate the statistical tables, manuscript Markdown, appendix, figures, and Word files before auditing, run the following in the same environment. The scripts rewrite generated artifacts.
+
+```bash
+python3 -m pip install matplotlib
+python3 scripts/compute_stats.py
+python3 scripts/build_deliverables_deg.py
+python3 scripts/build_manuscript_v4.py
+python3 scripts/export_docx.py
+python3 scripts/verify_audit.py
 ```
 
 ---
@@ -118,7 +104,7 @@ python3 scripts/verify_audit.py
 | **Deliverable F** | `.md`, `.docx` | **Full Systematic Review Manuscript** formatted for IEEE/ACM / Elsevier standards. |
 | **Deliverable G** | `.md`, `.docx` | **Evidence & Reproducibility Appendix**, including raw extraction tables, quality appraisals, and prompt definitions. |
 | **Deliverable H** | `.md`, `.docx` | **Oral Defense & Submission Pack**, with executive slide deck outlines, examiner Q&A defense briefs, and rebuttal scripts. |
-| **Deliverables A–E** | `.md` | Journal intelligence, topic novelty reports, OSF protocol specification, and literature evidence registers. |
+| **Deliverables A–E** | `.md` | Journal intelligence, topic novelty reports, review protocol, and literature evidence registers. |
 
 ---
 
