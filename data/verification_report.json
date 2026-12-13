@@ -9,12 +9,12 @@
         "sizes_bytes": {
           "Deliverable_A_Journal_Intelligence_Report.md": 18211,
           "Deliverable_B_Topic_and_Novelty_Report.md": 21688,
-          "Deliverable_C_Systematic_Review_Protocol.md": 64744,
-          "Deliverable_D_Literature_Evidence_Register.md": 27416,
-          "Deliverable_E_Critical_Synthesis_Report.md": 27898,
-          "Deliverable_F_Final_Review_Manuscript.md": 198713,
+          "Deliverable_C_Systematic_Review_Protocol.md": 64752,
+          "Deliverable_D_Literature_Evidence_Register.md": 26948,
+          "Deliverable_E_Critical_Synthesis_Report.md": 27788,
+          "Deliverable_F_Final_Review_Manuscript.md": 200058,
           "Deliverable_G_Evidence_and_Reproducibility_Appendix.md": 90998,
-          "Deliverable_H_Oral_Defense_and_Submission_Pack.md": 17887
+          "Deliverable_H_Oral_Defense_and_Submission_Pack.md": 17907
         },
         "missing": []
       }
@@ -44,8 +44,8 @@
     "4_deliverable_f_abstract_compliance": {
       "passed": true,
       "details": {
-        "whitespace_words": 90,
-        "split_tokens": 100,
+        "whitespace_words": 80,
+        "split_tokens": 81,
         "zero_backticks": true
       }
     },
@@ -106,9 +106,10 @@
         "hits": {}
       }
     },
-    "11_deliverable_f_matches_verified_stats": {
+    "11_publication_stats_alignment": {
       "passed": true,
       "details": {
+        "supplement_discrepancies": [],
         "checked_tokens": [
           "59 studies",
           "87 cleaned paired comparisons",
@@ -131,7 +132,9 @@
           "-4.88 pp",
           "Moderate Certainty"
         ],
-        "missing_tokens": []
+        "missing_tokens": [],
+        "missing_readme_rows": [],
+        "readme_reference_count_matches": true
       }
     },
     "12_zero_ctrl_chars_and_table17_totals": {
@@ -145,8 +148,8 @@
       "passed": true,
       "details": {
         "Deliverable_F_Final_Review_Manuscript.docx": {
-          "paragraphs": 334,
-          "tables": 25,
+          "paragraphs": 340,
+          "tables": 26,
           "inline_shapes": 4,
           "bad_tokens": [],
           "missing_refs": [],

@@ -12,10 +12,12 @@ The review used an open-web search and citation snowballing, with screening and 
 | Baseline | Studies | Comparisons | Multi-agent wins | Ties | Losses | Mixed |
 |---|---:|---:|---:|---:|---:|---:|
 | All comparisons | 34 | 87 | 53 (60.9%) | 5 | 17 | 12 |
-| Strict equal-compute baselines | 7 | 15 | 3 (20.0%) | 0 | 7 | 5 |
+| Tier 1 as originally coded | 7 | 15 | 3 (20.0%) | 0 | 7 | 5 |
 | Weak or unmatched baselines | 27 | 72 | 50 (69.4%) | 5 | 10 | 7 |
 
-The observed win rate was 49.4 percentage points lower in the equal-compute group. This is a comparison across groups of studies. The strict equal-compute group contains seven studies, and its 20.0% win rate has a study-cluster bootstrap 95% interval of 0.0% to 33.3%. Under equal compute, two of the three wins were on decomposable, multi-source tasks in the same study.
+The original Tier 1 classification combines several budget definitions. Its win rate was 49.4 percentage points lower than the rate with weaker or unmatched baselines. Differences in tasks, models and comparator strength limit causal interpretation. Omitting one Tier 1 study at a time gives win rates from 10.0% to 23.1%. Both wins on decomposable tasks came from Kim et al.
+
+A [supplementary source check and search](data/supplement/README.md) found 3 wins in 10 comparisons with explicit token controls, including some with comparator or outcome caveats. It also identified a study for formal screening outside the original dataset.
 
 Direct wall-clock latency was reported in 9 of 59 studies, with three additional studies reporting proxies. Seven studies reported dollar costs or cost ratios. The [manuscript](deliverables/Deliverable_F_Final_Review_Manuscript.md) discusses the reporting gaps and failure mechanisms. The [evidence matrix](data/evidence_matrix.json) and [statistical outputs](data/verified_stats.json) contain the underlying counts.
 
