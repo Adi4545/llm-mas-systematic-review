@@ -144,7 +144,7 @@ Panel B — Confounder Prevalence & Missing Reporting (N = 59; Comparative Studi
 | Omitted Upfront Search/Training Costs (C6) | 12/59 (20.3%) | 12/34 (35.3%) | All 12/12 comparative systems using upfront graph search, prompt search, or RL/DPO training (0% amortized; vs. 22/34 static zero-search comparative papers) omit training GPU/token costs from headline efficiency tables. |
 | Clean of Flagged Confounders (None Observed) | 10/59 (16.9%) | 2/34 (5.9%) | Controlled multi-topology/debate parity studies and clean diagnostic/benchmark audits. |
 | Missing Multi-Trial Consistency (pass^k) | 56/59 (94.9%) | 34/34 (100.0%) | Only 3/59 studies overall ([99], [69], [57]) measure whether systems pass consistently across k runs. |
-| Missing Direct Wall-Clock Latency | 47/59 (79.7%) | — | Only 9 studies ([10], [26], [57], [61], [74], [95], [96], [107], [119]) report direct seconds/minutes (+3 proxy step/TFLOP studies). |
+| Neither Direct Latency nor a Proxy Reported | 47/59 (79.7%) | — | Only 9 studies ([10], [26], [57], [61], [74], [95], [96], [107], [119]) report direct seconds/minutes (+3 proxy step/TFLOP studies). |
 | Missing Dollar (USD) Cost Totals/Ratios | 52/59 (88.1%) | — | Only 7/59 (11.9%) report exact USD spend ([41], [95], [106]) or numeric USD ratios ([30], [57], [82], [112]). |
 
 ### TABLE_11_EVIDENCE_GAP_HEATMAP

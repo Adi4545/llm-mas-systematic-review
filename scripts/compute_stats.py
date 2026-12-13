@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from math import comb
 from pathlib import Path
 
-ROOT = Path("/Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 
 
@@ -380,7 +380,7 @@ def cluster_bootstrap_diff_ci(g1, g2, n_boot=10000, seed=42):
 
 
 def permutation_test_study_frac(g1, g2, n_perm=20000, seed=42):
-    """Two-sided exact randomization test on study-level fractional win rates."""
+    """Two-sided Monte Carlo permutation test on study-level fractional win rates."""
     if not g1 or not g2:
         return 1.0
     x1 = [sum(1 for v in s["verdicts"] if v == "MAS > SAS") / len(s["verdicts"]) for s in g1]
@@ -1523,7 +1523,7 @@ def render_tables(stats, cite_map, em, qa_rows):
             for nm, cnt59, cntc, desc in cf_rows
         )
         + f"\n| Missing Multi-Trial Consistency (pass^k) | {len(em) - stats['pass_power_k']['overall_true']}/{len(em)} ({100*(len(em)-stats['pass_power_k']['overall_true'])/len(em):.1f}%) | {stats['pass_power_k']['comparative_false']}/{stats['pass_power_k']['comparative_verifiable_den']} (100.0%) | Only {stats['pass_power_k']['overall_true']}/{stats['pass_power_k']['overall_verifiable_den']} studies overall ({', '.join(f'[{x}]' for x in stats['pass_power_k']['overall_true_cites'])}) measure whether systems pass consistently across k runs. |"
-        + f"\n| Missing Direct Wall-Clock Latency | {stats['latency_and_usd']['omit_or_nv_latency_count']}/{pr['included_total']} ({stats['latency_and_usd']['omit_or_nv_latency_pct']}%) | — | Only {stats['latency_and_usd']['direct_latency_count']} studies ({', '.join(f'[{x}]' for x in stats['latency_and_usd']['direct_latency_cites'])}) report direct seconds/minutes (+{stats['latency_and_usd']['proxy_latency_count']} proxy step/TFLOP studies). |"
+        + f"\n| Neither Direct Latency nor a Proxy Reported | {stats['latency_and_usd']['omit_or_nv_latency_count']}/{pr['included_total']} ({stats['latency_and_usd']['omit_or_nv_latency_pct']}%) | — | Only {stats['latency_and_usd']['direct_latency_count']} studies ({', '.join(f'[{x}]' for x in stats['latency_and_usd']['direct_latency_cites'])}) report direct seconds/minutes (+{stats['latency_and_usd']['proxy_latency_count']} proxy step/TFLOP studies). |"
         + f"\n| Missing Dollar (USD) Cost Totals/Ratios | {stats['latency_and_usd']['usd_omit_or_nv_count']}/{pr['included_total']} ({stats['latency_and_usd']['usd_omit_or_nv_pct']}%) | — | Only {stats['latency_and_usd']['usd_verified_count']}/{pr['included_total']} ({stats['latency_and_usd']['usd_verified_pct']}%) report exact USD spend ({', '.join(f'[{x}]' for x in stats['latency_and_usd']['usd_exact_cites'])}) or numeric USD ratios ({', '.join(f'[{x}]' for x in stats['latency_and_usd']['usd_ratio_cites'])}). |"
     )
     out.append("### TABLE_8_QA_CONFOUNDERS\n" + t8)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Deterministic Final Audit & Integrity Verifier (scripts/verify_audit.py, Protocol Amendment v1.3).
-Verifies all 13 programmatic gates across Deliverables A-H (.md and .docx), evidence_matrix.json,
+Deterministic final audit and integrity verifier (protocol v1.4).
+Verifies 15 checks across the README, Deliverables A-H (.md and .docx), evidence_matrix.json,
 screening_records.csv, quality_appraisal.csv, search_log.json, bibliography.bib, cite_map.json,
 and verified_stats.json, emitting data/verification_report.json and exiting 0 only on full pass.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 import docx
 import jsonschema
 
-ROOT = Path("/Users/adityasharma/.gemini/antigravity/scratch/llm-mas-systematic-review")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 DELIV = ROOT / "deliverables"
 
@@ -197,7 +197,7 @@ def main():
             fab_hits[fn] = matches
     record("10_zero_fabricated_similarity_or_acceptance_pct", len(fab_hits) == 0, {"hits": fab_hits})
 
-    # 11. Headline numerical alignment between Deliverable F and verified_stats.json (v1.4)
+    # 11. Headline numerical alignment in Deliverable F and the README
     ca = st["comparative_all"]
     cr = st["comparative_archival"]
     es = st["effect_size_meta"]
@@ -227,9 +227,44 @@ def main():
         f"{es['strong_controls_main_qwen']['study_mean_pp']:+.2f} pp",
         "Moderate Certainty",
     ]
+    # Check Table 9A independently against the underlying comparison rows.
+    tier_rows = [row for row in st["flat_comparisons"] if row["tier_label"] == "Tier 1"]
+    omissions = df_txt.split("#### Table 9A.", 1)[-1].split("#### Table 10:", 1)[0]
+    missing_rows = []
+    for rid in sorted({row["rid"] for row in tier_rows}):
+        remaining = [row for row in tier_rows if row["rid"] != rid]
+        wins = sum(row["verdict"] == "MAS > SAS" for row in remaining)
+        count = len(remaining)
+        citation = cm["by_study_id"][rid]
+        expected = f"[{citation}] | {len(tier_rows) - count} | {wins}/{count} | {100 * wins / count:.1f}% |"
+        if expected not in omissions:
+            missing_rows.append(expected)
+
+    token_ids = {1, 2, 3, 4, 5, 6, 7, 10, 23, 24}
+    token_rows = [row for row in tier_rows if row["idx"] in token_ids]
+    token_counts = [sum(row["verdict"] == result for row in token_rows)
+                    for result in ("MAS > SAS", "MAS < SAS", "Mixed across budgets/subtasks")]
+    if len(token_rows) != 10 or token_counts != [3, 3, 4]:
+        missing_rows.append("Recheck the supplementary token subset")
+
     missing_tokens = [t for t in req_tokens if t not in df_txt]
-    record("11_deliverable_f_matches_verified_stats", len(missing_tokens) == 0, {
-        "checked_tokens": req_tokens, "missing_tokens": missing_tokens
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    groups = [
+        ("All comparisons", ca["All"]),
+        ("Tier 1 as originally coded", ca["Tier 1"]),
+        ("Weak or unmatched baselines", ca["Tier 2+3"]),
+    ]
+    readme_rows = [
+        f"| {label} | {group['n_studies']} | {group['n_tuples']} | "
+        f"{group['wins']} ({group['win_pct']:.1f}%) | {group['ties']} | "
+        f"{group['losses']} | {group['mixed']} |"
+        for label, group in groups
+    ]
+    missing_readme_rows = [row for row in readme_rows if row not in readme.splitlines()]
+    readme_refs_ok = f"and {total_refs} references." in readme
+    record("11_publication_stats_alignment", not missing_rows and not missing_tokens and not missing_readme_rows and readme_refs_ok, {
+        "supplement_discrepancies": missing_rows, "checked_tokens": req_tokens, "missing_tokens": missing_tokens,
+        "missing_readme_rows": missing_readme_rows, "readme_reference_count_matches": readme_refs_ok,
     })
 
     # 12. Zero corrupted ASCII control bytes across Deliverables E-H & Table 17 totals
